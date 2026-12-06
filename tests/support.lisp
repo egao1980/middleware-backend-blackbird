@@ -80,3 +80,16 @@ the responder returned (NIL when the head carried a body)."
   ((tag :initarg :tag :initform nil :reader test-error-tag)))
 
 (define-condition other-test-error (error) ())
+
+(defun %rejected-promise (condition)
+  (multiple-value-bind (promise resolve reject) (pending-promise)
+    (declare (ignore resolve))
+    (funcall reject condition)
+    promise))
+
+;;; A layer whose FINISH-RESPONSE fails, for errors raised in a promise callback.
+(defclass m-fail-finish (handler) ())
+
+(defmethod finish-response ((handler m-fail-finish) request response)
+  (declare (ignore request response))
+  (error 'test-error :tag :in-finish))
