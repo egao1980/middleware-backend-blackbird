@@ -1,9 +1,9 @@
 (defsystem "middleware-backend-blackbird"
-  :version "0.1.0"
-  :description "middleware-protocol adapter for blackbird promises: MAP-RESPONSE on asynchronous responses"
+  :version "0.2.0"
+  :description "middleware-protocol adapter for blackbird promises: MAP-RESPONSE and MAP-RESPONSE-ERRORS on asynchronous responses"
   :author "egao1980"
   :license "MIT"
-  :depends-on ((:version "middleware-protocol" "0.3.0") "blackbird")
+  :depends-on ((:version "middleware-protocol" "0.4.0") "blackbird")
   :pathname "src"
   :serial t
   :components ((:file "package")
@@ -12,7 +12,7 @@
 
 (defsystem "middleware-backend-blackbird/tests"
   :depends-on ("middleware-backend-blackbird"
-               "middleware-backend-clack"
+               (:version "middleware-backend-clack" "0.2.0")
                "rove"
                "blackbird")
   :pathname "tests"
@@ -20,7 +20,8 @@
   :components ((:file "package")
                (:file "support")
                (:file "response-test")
-               (:file "request-test"))
+               (:file "request-test")
+               (:file "error-test"))
   :perform (test-op (o c)
              (unless (symbol-call :rove :run c)
                (error "tests failed for ~A" (component-name c)))))
