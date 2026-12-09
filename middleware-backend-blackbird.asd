@@ -1,7 +1,7 @@
 (defsystem "middleware-backend-blackbird"
   :version "0.2.0"
   :description "middleware-protocol adapter for blackbird promises: MAP-RESPONSE and MAP-RESPONSE-ERRORS on asynchronous responses"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ((:version "middleware-protocol" "0.4.0") "blackbird")
   :pathname "src"
